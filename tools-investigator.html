@@ -4,206 +4,137 @@ title: "Tools Investigator — Generador de Comandos One-Liner"
 permalink: /tools/investigator/
 ---
 
-<div class="main-content">
-  <div style="margin-bottom: 0.85rem; font-size: 0.85rem; color: var(--text-dim);">
-    <a href="{{ '/tools/' | relative_url }}" style="color: var(--autumn-orange); font-weight: 600;">
-      <i class="fas fa-arrow-left"></i> Volver a Herramientas
-    </a>
-    <span style="margin: 0 0.45rem; opacity: 0.5;">/</span>
-    <span style="color: var(--text-main);">Tools Investigator Generator</span>
-  </div>
-
-  <div class="article-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.25rem; padding: 1.35rem 1.5rem;">
-    <div>
-      <h1 class="article-title" style="margin-bottom: 0.35rem; font-size: 1.75rem;">
-        <i class="fas fa-terminal" style="color: var(--autumn-orange);"></i> Tools Investigator — Generador One-Liner
-      </h1>
-      <p class="hero-description" style="margin: 0; font-size: 0.92rem; max-width: 780px;">
-        Peritaje forense en memoria para <strong>cPanel/WHM</strong>, <strong>DirectAdmin</strong>, <strong>Linux</strong> y <strong>Windows Server</strong>, con salida estandarizada para <strong>IRIS SOC Abuse Sync</strong>.
-      </p>
+<div class="main-content" style="padding-top: 1.1rem;">
+  <!-- HEADER COMPACTO -->
+  <div class="inv-topbar">
+    <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+      <a href="{{ '/tools/' | relative_url }}" class="inv-back-link" title="Volver a Herramientas">
+        <i class="fas fa-arrow-left"></i>
+      </a>
+      <span class="inv-brand-icon"><i class="fas fa-terminal"></i></span>
+      <h1 class="inv-page-title">Tools Investigator</h1>
+      <span class="inv-sub-pill">cPanel · DirectAdmin · Linux · Windows</span>
     </div>
-    <div style="background: rgba(224, 109, 39, 0.14); border: 1px solid var(--border-glow); padding: 0.38rem 0.85rem; border-radius: 9999px; font-size: 0.78rem; font-weight: 700; color: var(--autumn-orange); letter-spacing: 0.04em; display: inline-flex; align-items: center; gap: 0.4rem;">
-      <i class="fas fa-bolt"></i> v2.7 · Python 2.7 / 3.6+
-    </div>
+    <span class="inv-version-badge">v2.7 · Py 2.7 / 3.6+</span>
   </div>
 
   <!-- ZONA SUPERIOR STICKY: COMANDO GENERADO -->
-  <div class="tools-sticky-output">
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.65rem; flex-wrap: wrap; gap: 0.65rem;">
-      <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
-        <span style="font-size: 0.78rem; font-weight: 800; text-transform: uppercase; color: var(--autumn-orange); letter-spacing: 0.06em; display: inline-flex; align-items: center; gap: 0.4rem;">
-          <i class="fas fa-terminal"></i> Comando Resultante
-        </span>
-        <div style="display: inline-flex; background: var(--bg-code); padding: 0.18rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1);">
+  <div class="tools-sticky-output inv-sticky-bar">
+    <div class="inv-cmd-header">
+      <div style="display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap;">
+        <span class="inv-cmd-label">Comando generado</span>
+        <div class="inv-seg-group">
           <button id="toggle-wget" onclick="setFetchTool('wget')" class="tool-toggle active">wget</button>
           <button id="toggle-curl" onclick="setFetchTool('curl')" class="tool-toggle">curl</button>
         </div>
-        <div style="display: inline-flex; background: var(--bg-code); padding: 0.18rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1);">
+        <div class="inv-seg-group">
           <button id="toggle-py3" onclick="setPythonBin('python3')" class="tool-toggle active">python3</button>
-          <button id="toggle-py2" onclick="setPythonBin('python')" class="tool-toggle">python (2.7)</button>
+          <button id="toggle-py2" onclick="setPythonBin('python')" class="tool-toggle">python 2.7</button>
         </div>
       </div>
 
-      <div style="display: flex; gap: 0.5rem; align-items: center;">
+      <div style="display: flex; gap: 0.45rem; align-items: center;">
         <button id="btn-reset" onclick="resetActiveTabForm()" class="btn-secondary-sm">
           <i class="fas fa-undo"></i> Limpiar
         </button>
         <button id="btn-copy-exec" onclick="copyOneLiner()" class="btn-primary-sm">
-          <i class="fas fa-copy"></i> Copiar Comando
+          <i class="fas fa-copy"></i> Copiar comando
         </button>
       </div>
     </div>
 
-    <div style="background: var(--bg-code); border: 1px solid rgba(224, 109, 39, 0.35); border-radius: 10px; padding: 0.85rem 1.05rem; font-family: var(--font-mono); font-size: 0.88rem; color: #34D399; overflow-x: auto; white-space: nowrap;">
+    <div class="inv-cmd-box">
       <code id="cmd-exec">python3 &lt;(wget -qO- https://raw.githubusercontent.com/caap1234/Chamba/main/investigators/01_abuse_mail_investigator.py)</code>
     </div>
   </div>
 
-  <!-- WORKSPACE 2 COLUMNAS: SIDEBAR MÓDULOS + FORMULARIO -->
-  <div class="tools-workspace">
-    <aside class="tools-sidebar" id="tabs-container">
-      <button class="tools-nav-item active" onclick="switchToolTab('t01')">
-        <span class="nav-num">01</span>
-        <div>
-          <div class="nav-title">Correo (Exim / Dovecot)</div>
-          <div class="nav-sub">Spam, cwd=, Webmail XFF</div>
-        </div>
-      </button>
-      <button class="tools-nav-item" onclick="switchToolTab('t02')">
-        <span class="nav-num">02</span>
-        <div>
-          <div class="nav-title">Accesos Web</div>
-          <div class="nav-sub">Domlogs, POST, Webshells</div>
-        </div>
-      </button>
-      <button class="tools-nav-item" onclick="switchToolTab('t03')">
-        <span class="nav-num">03</span>
-        <div>
-          <div class="nav-title">Malware &amp; Archivos</div>
-          <div class="nav-sub">Firmas, cron.d, llaves SSH</div>
-        </div>
-      </button>
-      <button class="tools-nav-item" onclick="switchToolTab('t04')">
-        <span class="nav-num">04</span>
-        <div>
-          <div class="nav-title">Accesos &amp; SSO</div>
-          <div class="nav-sub">login/session/access_log, SSH</div>
-        </div>
-      </button>
-      <button class="tools-nav-item" onclick="switchToolTab('t05')">
-        <span class="nav-num">05</span>
-        <div>
-          <div class="nav-title">Colector IRIS</div>
-          <div class="nav-sub">Expediente forense y hashes</div>
-        </div>
-      </button>
-      <button class="tools-nav-item" onclick="switchToolTab('t06')">
-        <span class="nav-num">06</span>
-        <div>
-          <div class="nav-title">DNS &amp; Hosting</div>
-          <div class="nav-sub">A/AAAA/MX/SPF/DMARC, CDN</div>
-        </div>
-      </button>
-      <button class="tools-nav-item" onclick="switchToolTab('t07')">
-        <span class="nav-num">07</span>
-        <div>
-          <div class="nav-title">Correlacionador</div>
-          <div class="nav-sub">Timeline unificado UTC</div>
-        </div>
-      </button>
-      <button class="tools-nav-item" onclick="switchToolTab('t08')">
-        <span class="nav-num">08</span>
-        <div>
-          <div class="nav-title">Windows Server</div>
-          <div class="nav-sub">IIS W3C, 4624/4625, RDP</div>
-        </div>
-      </button>
-      <button class="tools-nav-item" onclick="switchToolTab('t09')">
-        <span class="nav-num">09</span>
-        <div>
-          <div class="nav-title">Salud Operativa</div>
-          <div class="nav-sub">Miners, puerto 25, inodos</div>
-        </div>
-      </button>
-      <button class="tools-nav-item" onclick="switchToolTab('t10')">
-        <span class="nav-num">10</span>
-        <div>
-          <div class="nav-title">Cambios DNS &amp; Subdom.</div>
-          <div class="nav-sub">ZoneEdit, dnsadmin, .lastlogin</div>
-        </div>
-      </button>
-      <button class="tools-nav-item" onclick="switchToolTab('t_runner')">
-        <span class="nav-num"><i class="fas fa-bolt" style="color: var(--autumn-amber);"></i></span>
-        <div>
-          <div class="nav-title">Suite Hub (Runner)</div>
-          <div class="nav-sub">Menú interactivo global</div>
-        </div>
-      </button>
+  <!-- WORKSPACE 2 COLUMNAS -->
+  <div class="tools-workspace inv-workspace">
+    <aside class="tools-sidebar inv-sidebar" id="tabs-container">
+      <div class="inv-sidebar-title">INVESTIGADORES</div>
+      <button class="tools-nav-item active" onclick="switchToolTab('t01')"><i class="fas fa-envelope"></i><span>01 · Correo</span></button>
+      <button class="tools-nav-item" onclick="switchToolTab('t02')"><i class="fas fa-globe"></i><span>02 · Accesos web</span></button>
+      <button class="tools-nav-item" onclick="switchToolTab('t03')"><i class="fas fa-file-code"></i><span>03 · Malware</span></button>
+      <button class="tools-nav-item" onclick="switchToolTab('t04')"><i class="fas fa-user-shield"></i><span>04 · Accesos y SSO</span></button>
+      <button class="tools-nav-item" onclick="switchToolTab('t05')"><i class="fas fa-folder-open"></i><span>05 · Colector IRIS</span></button>
+      <button class="tools-nav-item" onclick="switchToolTab('t06')"><i class="fas fa-network-wired"></i><span>06 · DNS y hosting</span></button>
+      <button class="tools-nav-item" onclick="switchToolTab('t07')"><i class="fas fa-stream"></i><span>07 · Correlación</span></button>
+      <button class="tools-nav-item" onclick="switchToolTab('t08')"><i class="fab fa-windows"></i><span>08 · Windows</span></button>
+      <button class="tools-nav-item" onclick="switchToolTab('t09')"><i class="fas fa-server"></i><span>09 · Servicios</span></button>
+      <button class="tools-nav-item" onclick="switchToolTab('t10')"><i class="fas fa-history"></i><span>10 · Cambios DNS</span></button>
+      <button class="tools-nav-item" onclick="switchToolTab('t_runner')"><i class="fas fa-bolt"></i><span>Suite Hub</span></button>
     </aside>
 
-    <div class="tools-form-workspace">
+    <div class="tools-form-workspace inv-main-card">
       <!-- 01 -->
       <div id="panel-t01" class="tool-panel">
         <div class="panel-header">
-          <h2>01. Abuse Mail Investigator</h2>
-          <p>Audita envíos salientes Exim, autenticaciones Dovecot, scripts PHP (<code>cwd=</code>) y Webmail vía <code>X-Forwarded-For</code> verificado.</p>
+          <h2>1. Abuse Mail Investigator</h2>
+          <p>Auditoría Exim saliente, Dovecot, scripts PHP (<code>cwd=</code>) y Webmail vía <code>X-Forwarded-For</code> verificado.</p>
         </div>
-        <div class="tool-section-card">
-          <div class="tool-section-title"><i class="fas fa-sliders"></i> Datos Principales</div>
+
+        <div class="inv-section">
+          <div class="inv-section-title">Datos principales</div>
           <div class="form-grid-2">
             <div class="form-group">
-              <label>Entorno de Servidor</label>
+              <label>Entorno</label>
               <select id="t01_server" onchange="updateCommand()">
-                <option value="auto" selected>Auto-detectar (cPanel / DirectAdmin)</option>
-                <option value="cpanel">cPanel / WHM (/var/log/exim_mainlog)</option>
-                <option value="directadmin">DirectAdmin (/var/log/exim/mainlog)</option>
+                <option value="auto" selected>Auto-detectar</option>
+                <option value="cpanel">cPanel / WHM</option>
+                <option value="directadmin">DirectAdmin</option>
               </select>
             </div>
             <div class="form-group">
-              <label>Cuenta de Correo Específica</label>
-              <input type="text" id="t01_email" placeholder="ej. usuario@dominio.com" oninput="updateCommand()">
-            </div>
-          </div>
-        </div>
-        <div class="tool-section-card">
-          <div class="tool-section-title"><i class="fas fa-filter"></i> Filtros</div>
-          <div class="form-grid-2">
-            <div class="form-group">
-              <label>Dominio Objetivo</label>
-              <input type="text" id="t01_domain" placeholder="ej. dominio.com" oninput="updateCommand()">
+              <label>Cuenta de correo</label>
+              <input type="text" id="t01_email" placeholder="usuario@dominio.com" oninput="updateCommand()">
             </div>
             <div class="form-group">
-              <label>Días hacia atrás</label>
+              <label>Dominio</label>
+              <input type="text" id="t01_domain" placeholder="dominio.com" oninput="updateCommand()">
+            </div>
+            <div class="form-group">
+              <label>Periodo (días)</label>
               <input type="number" id="t01_days" value="3" min="1" max="60" oninput="updateCommand()">
             </div>
           </div>
         </div>
-        <div class="tool-section-card">
-          <div class="tool-section-title"><i class="fas fa-file-export"></i> Opciones y Salida IRIS</div>
+
+        <div class="inv-section">
+          <div class="inv-section-title">Filtros de investigación</div>
           <div class="form-grid-2">
             <div class="form-group">
-              <label>Límite por ranking (Top N)</label>
+              <label>Límite de resultados (Top N)</label>
               <input type="number" id="t01_top" value="20" min="5" max="100" oninput="updateCommand()">
             </div>
             <div class="form-group">
-              <label>Guardar reporte en archivo</label>
+              <label>Guardar reporte en disco</label>
               <input type="text" id="t01_output" placeholder="/tmp/reporte_exim.txt" oninput="updateCommand()">
             </div>
           </div>
         </div>
+
+        <details class="inv-accordion">
+          <summary>Evidencia y salida IRIS</summary>
+          <p>Genera notas independientes para <strong>Exim saliente</strong>, <strong>Dovecot</strong> y <strong>Webmail/XFF</strong> con logs crudos exactos sin numeración y redacción de secretos.</p>
+        </details>
+        <details class="inv-accordion">
+          <summary>Ejemplos de ejecución</summary>
+          <pre><code>python3 &lt;(wget -qO- https://raw.githubusercontent.com/caap1234/Chamba/main/investigators/01_abuse_mail_investigator.py) --email ventas@empresa.com --days 5</code></pre>
+        </details>
       </div>
 
       <!-- 02 -->
       <div id="panel-t02" class="tool-panel" style="display: none;">
         <div class="panel-header">
-          <h2>02. Web Access Investigator</h2>
-          <p>Analiza domlogs de Apache/Nginx (incluyendo rotados <code>.gz/.bz2/.xz</code>), peticiones POST, webshells y origen XFF.</p>
+          <h2>2. Web Access Investigator</h2>
+          <p>Domlogs Apache/Nginx (incluyendo rotados <code>.gz/.bz2/.xz</code>), peticiones POST, webshells y origen XFF.</p>
         </div>
-        <div class="tool-section-card">
-          <div class="tool-section-title"><i class="fas fa-sliders"></i> Datos Principales</div>
+
+        <div class="inv-section">
+          <div class="inv-section-title">Datos principales</div>
           <div class="form-grid-2">
             <div class="form-group">
-              <label>Entorno de Servidor</label>
+              <label>Entorno</label>
               <select id="t02_server" onchange="updateCommand()">
                 <option value="auto" selected>Auto-detectar</option>
                 <option value="cpanel">cPanel (domlogs)</option>
@@ -213,24 +144,25 @@ permalink: /tools/investigator/
             </div>
             <div class="form-group">
               <label>Dominio</label>
-              <input type="text" id="t02_domain" placeholder="ej. cliente.com" oninput="updateCommand()">
+              <input type="text" id="t02_domain" placeholder="cliente.com" oninput="updateCommand()">
+            </div>
+            <div class="form-group">
+              <label>Archivo o ruta sospechosa</label>
+              <input type="text" id="t02_file" placeholder="wso.php o wp-login.php" oninput="updateCommand()">
+            </div>
+            <div class="form-group">
+              <label>IP de origen / atacante</label>
+              <input type="text" id="t02_ip" placeholder="185.220.101.5" oninput="updateCommand()">
             </div>
           </div>
         </div>
-        <div class="tool-section-card">
-          <div class="tool-section-title"><i class="fas fa-filter"></i> Filtros de Petición</div>
+
+        <div class="inv-section">
+          <div class="inv-section-title">Filtros de investigación</div>
           <div class="form-grid-2">
             <div class="form-group">
-              <label>Archivo / Ruta sospechosa</label>
-              <input type="text" id="t02_file" placeholder="ej. wso.php o wp-login.php" oninput="updateCommand()">
-            </div>
-            <div class="form-group">
-              <label>IP Atacante / Origen</label>
-              <input type="text" id="t02_ip" placeholder="ej. 185.220.101.5" oninput="updateCommand()">
-            </div>
-            <div class="form-group">
               <label>Códigos HTTP</label>
-              <input type="text" id="t02_status" placeholder="ej. 200, 500" oninput="updateCommand()">
+              <input type="text" id="t02_status" placeholder="200, 500" oninput="updateCommand()">
             </div>
             <div class="form-group" style="justify-content: flex-end;">
               <label class="check-label">
@@ -239,9 +171,10 @@ permalink: /tools/investigator/
             </div>
           </div>
         </div>
-        <div class="tool-section-card">
-          <div class="tool-section-title"><i class="fas fa-clock"></i> Ventana Temporal</div>
-          <div class="form-grid-2">
+
+        <details class="inv-accordion">
+          <summary>Opciones avanzadas (ventana temporal)</summary>
+          <div class="form-grid-2" style="margin-top: 0.75rem;">
             <div class="form-group">
               <label>Hora exacta (YYYY-MM-DD HH:MM:SS)</label>
               <input type="text" id="t02_time" placeholder="2026-11-02 14:30:00" oninput="updateCommand()">
@@ -251,17 +184,22 @@ permalink: /tools/investigator/
               <input type="number" id="t02_window" value="60" min="5" max="1440" oninput="updateCommand()">
             </div>
           </div>
-        </div>
+        </details>
+        <details class="inv-accordion">
+          <summary>Ejemplos de ejecución</summary>
+          <pre><code>python3 &lt;(wget -qO- https://raw.githubusercontent.com/caap1234/Chamba/main/investigators/02_web_access_investigator.py) --domain cliente.com --post-only</code></pre>
+        </details>
       </div>
 
       <!-- 03 -->
       <div id="panel-t03" class="tool-panel" style="display: none;">
         <div class="panel-header">
-          <h2>03. Malware &amp; File Investigator</h2>
-          <p>Detecta archivos modificados, extensiones dobles (<code>shell.php.jpg</code>), firmas maliciosas, persistencia en <code>cron.d</code> y llaves SSH.</p>
+          <h2>3. Malware &amp; File Investigator</h2>
+          <p>Archivos recientes, extensiones dobles (<code>shell.php.jpg</code>), firmas maliciosas, <code>cron.d</code> y llaves SSH.</p>
         </div>
-        <div class="tool-section-card">
-          <div class="tool-section-title"><i class="fas fa-sliders"></i> Alcance</div>
+
+        <div class="inv-section">
+          <div class="inv-section-title">Datos principales</div>
           <div class="form-grid-2">
             <div class="form-group">
               <label>Entorno</label>
@@ -273,29 +211,30 @@ permalink: /tools/investigator/
               </select>
             </div>
             <div class="form-group">
-              <label>Usuario de Sistema</label>
-              <input type="text" id="t03_user" placeholder="ej. cliente1" oninput="updateCommand()">
+              <label>Usuario de sistema</label>
+              <input type="text" id="t03_user" placeholder="cliente1" oninput="updateCommand()">
             </div>
             <div class="form-group">
-              <label>Ruta Explícita</label>
+              <label>Ruta explícita</label>
               <input type="text" id="t03_path" placeholder="/home/cliente1/public_html" oninput="updateCommand()">
             </div>
             <div class="form-group">
-              <label>Correlacionar Access Log (opcional)</label>
-              <input type="text" id="t03_access_log" placeholder="/etc/apache2/logs/domlogs/cliente.com" oninput="updateCommand()">
+              <label>Periodo (días)</label>
+              <input type="number" id="t03_days" value="7" min="1" max="90" oninput="updateCommand()">
             </div>
           </div>
         </div>
-        <div class="tool-section-card">
-          <div class="tool-section-title"><i class="fas fa-cogs"></i> Opciones de Escaneo</div>
-          <div class="form-grid-2">
-            <div class="form-group">
-              <label>Últimos N días</label>
-              <input type="number" id="t03_days" value="7" min="1" max="90" oninput="updateCommand()">
-            </div>
+
+        <details class="inv-accordion">
+          <summary>Opciones avanzadas</summary>
+          <div class="form-grid-2" style="margin-top: 0.75rem;">
             <div class="form-group">
               <label>Últimas N horas (prioritario)</label>
-              <input type="number" id="t03_hours" placeholder="ej. 48" min="1" max="720" oninput="updateCommand()">
+              <input type="number" id="t03_hours" placeholder="48" min="1" max="720" oninput="updateCommand()">
+            </div>
+            <div class="form-group">
+              <label>Correlacionar Access Log</label>
+              <input type="text" id="t03_access_log" placeholder="/etc/apache2/logs/domlogs/cliente.com" oninput="updateCommand()">
             </div>
             <div class="form-group">
               <label class="check-label">
@@ -303,17 +242,18 @@ permalink: /tools/investigator/
               </label>
             </div>
           </div>
-        </div>
+        </details>
       </div>
 
       <!-- 04 -->
       <div id="panel-t04" class="tool-panel" style="display: none;">
         <div class="panel-header">
-          <h2>04. Account Access Investigator</h2>
-          <p>Correlaciona <code>login_log</code>, <code>session_log</code>, <code>access_log</code> y SSH para identificar sesiones SSO, <code>path=form</code>, API, <code>root</code>/reseller y <code>possessed</code>.</p>
+          <h2>4. Account Access Investigator</h2>
+          <p>Correlaciona <code>login_log</code>, <code>session_log</code>, <code>access_log</code> y SSH: SSO, <code>path=form</code>, API, <code>root</code>/reseller y <code>possessed</code>.</p>
         </div>
-        <div class="tool-section-card">
-          <div class="tool-section-title"><i class="fas fa-sliders"></i> Filtros de Auditoría</div>
+
+        <div class="inv-section">
+          <div class="inv-section-title">Datos principales</div>
           <div class="form-grid-2">
             <div class="form-group">
               <label>Entorno</label>
@@ -325,36 +265,42 @@ permalink: /tools/investigator/
               </select>
             </div>
             <div class="form-group">
-              <label>Usuario Objetivo (actor o cuenta)</label>
-              <input type="text" id="t04_user" placeholder="ej. root o cliente1" oninput="updateCommand()">
+              <label>Usuario (actor o cuenta efectiva)</label>
+              <input type="text" id="t04_user" placeholder="root o cliente1" oninput="updateCommand()">
             </div>
             <div class="form-group">
-              <label>IP de Origen / Conexión</label>
-              <input type="text" id="t04_ip" placeholder="ej. 198.51.100.25" oninput="updateCommand()">
+              <label>IP de origen / conexión</label>
+              <input type="text" id="t04_ip" placeholder="198.51.100.25" oninput="updateCommand()">
             </div>
             <div class="form-group">
-              <label>Días hacia atrás</label>
+              <label>Periodo (días)</label>
               <input type="number" id="t04_days" value="7" min="1" max="60" oninput="updateCommand()">
             </div>
           </div>
         </div>
+
+        <details class="inv-accordion">
+          <summary>Evidencia y salida IRIS</summary>
+          <p>Emite 4 notas independientes: <strong>login_log</strong>, <strong>session_log (SSO/possessed)</strong>, <strong>access_log</strong> y <strong>SSH</strong>, con tokens y <code>cpsess</code> redactados.</p>
+        </details>
       </div>
 
       <!-- 05 -->
       <div id="panel-t05" class="tool-panel" style="display: none;">
         <div class="panel-header">
-          <h2>05. Abuse Evidence Collector</h2>
-          <p>Genera expediente forense con metadatos, hashes SHA-256/MD5 y extractos exactos listos para bitácora de IRIS.</p>
+          <h2>5. Abuse Evidence Collector</h2>
+          <p>Expediente técnico con metadatos, hashes SHA-256/MD5 y extractos exactos listos para IRIS.</p>
         </div>
-        <div class="tool-section-card">
-          <div class="tool-section-title"><i class="fas fa-briefcase"></i> Datos del Caso</div>
+
+        <div class="inv-section">
+          <div class="inv-section-title">Datos principales</div>
           <div class="form-grid-2">
             <div class="form-group">
-              <label>ID de Caso / Ticket IRIS</label>
-              <input type="text" id="t05_case_id" placeholder="ej. IRIS-9821" oninput="updateCommand()">
+              <label>ID de Caso IRIS</label>
+              <input type="text" id="t05_case_id" placeholder="IRIS-9821" oninput="updateCommand()">
             </div>
             <div class="form-group">
-              <label>Tipo de Abuso</label>
+              <label>Tipo de abuso</label>
               <select id="t05_abuse_type" onchange="updateCommand()">
                 <option value="malware" selected>Malware / Webshell</option>
                 <option value="spam">Spam / Phishing Mail</option>
@@ -364,32 +310,33 @@ permalink: /tools/investigator/
               </select>
             </div>
             <div class="form-group">
-              <label>Dominio Afectado</label>
-              <input type="text" id="t05_domain" placeholder="ej. cliente.com" oninput="updateCommand()">
+              <label>Dominio afectado</label>
+              <input type="text" id="t05_domain" placeholder="cliente.com" oninput="updateCommand()">
             </div>
             <div class="form-group">
               <label>Cuenta / Usuario</label>
-              <input type="text" id="t05_account" placeholder="ej. usuario1" oninput="updateCommand()">
+              <input type="text" id="t05_account" placeholder="usuario1" oninput="updateCommand()">
             </div>
           </div>
         </div>
-        <div class="tool-section-card">
-          <div class="tool-section-title"><i class="fas fa-filter"></i> Evidencia y Filtros</div>
+
+        <div class="inv-section">
+          <div class="inv-section-title">Filtros de investigación</div>
           <div class="form-grid-2">
             <div class="form-group">
-              <label>IP Exacta</label>
-              <input type="text" id="t05_ip" placeholder="ej. 198.51.100.2" oninput="updateCommand()">
+              <label>IP exacta</label>
+              <input type="text" id="t05_ip" placeholder="198.51.100.2" oninput="updateCommand()">
             </div>
             <div class="form-group">
               <label>Término Grep</label>
-              <input type="text" id="t05_grep" placeholder="ej. wso.php" oninput="updateCommand()">
+              <input type="text" id="t05_grep" placeholder="wso.php" oninput="updateCommand()">
             </div>
             <div class="form-group">
-              <label>Archivos Maliciosos (coma)</label>
+              <label>Archivos maliciosos (coma)</label>
               <input type="text" id="t05_files" placeholder="/home/user/public_html/wso.php" oninput="updateCommand()">
             </div>
             <div class="form-group">
-              <label>Archivos de Log (coma)</label>
+              <label>Archivos de log (coma)</label>
               <input type="text" id="t05_log_files" placeholder="/var/log/exim_mainlog" oninput="updateCommand()">
             </div>
           </div>
@@ -399,15 +346,16 @@ permalink: /tools/investigator/
       <!-- 06 -->
       <div id="panel-t06" class="tool-panel" style="display: none;">
         <div class="panel-header">
-          <h2>06. DNS &amp; Domain Investigator</h2>
-          <p>Verifica registros A/AAAA/MX/SPF/DMARC entre resolvers, detecta CDN y valida si el dominio apunta al servidor local.</p>
+          <h2>6. DNS &amp; Domain Investigator</h2>
+          <p>Registros A/AAAA/MX/SPF/DMARC entre resolvers, detección CDN y validación contra IPs locales.</p>
         </div>
-        <div class="tool-section-card">
-          <div class="tool-section-title"><i class="fas fa-network-wired"></i> Parámetros DNS</div>
+
+        <div class="inv-section">
+          <div class="inv-section-title">Datos principales</div>
           <div class="form-grid-2">
             <div class="form-group">
-              <label>Dominio Objetivo</label>
-              <input type="text" id="t06_domain" placeholder="ej. cliente.com" oninput="updateCommand()">
+              <label>Dominio objetivo</label>
+              <input type="text" id="t06_domain" placeholder="cliente.com" oninput="updateCommand()">
             </div>
             <div class="form-group">
               <label>Resolvers DNS (coma)</label>
@@ -425,11 +373,12 @@ permalink: /tools/investigator/
       <!-- 07 -->
       <div id="panel-t07" class="tool-panel" style="display: none;">
         <div class="panel-header">
-          <h2>07. Suspicious Activity Correlator</h2>
-          <p>Cruza eventos de Web, Exim, Dovecot, Panel y SSH en una línea de tiempo unificada en UTC.</p>
+          <h2>7. Suspicious Activity Correlator</h2>
+          <p>Línea de tiempo unificada en UTC cruzando Web, Exim, Dovecot, Panel y SSH.</p>
         </div>
-        <div class="tool-section-card">
-          <div class="tool-section-title"><i class="fas fa-stream"></i> Pivotes de Correlación</div>
+
+        <div class="inv-section">
+          <div class="inv-section-title">Datos principales</div>
           <div class="form-grid-2">
             <div class="form-group">
               <label>Entorno</label>
@@ -441,75 +390,89 @@ permalink: /tools/investigator/
               </select>
             </div>
             <div class="form-group">
-              <label>IP Sospechosa</label>
-              <input type="text" id="t07_ip" placeholder="ej. 198.51.100.2" oninput="updateCommand()">
+              <label>IP sospechosa</label>
+              <input type="text" id="t07_ip" placeholder="198.51.100.2" oninput="updateCommand()">
             </div>
             <div class="form-group">
               <label>Usuario</label>
-              <input type="text" id="t07_user" placeholder="ej. cliente1" oninput="updateCommand()">
+              <input type="text" id="t07_user" placeholder="cliente1" oninput="updateCommand()">
             </div>
             <div class="form-group">
               <label>Dominio</label>
-              <input type="text" id="t07_domain" placeholder="ej. cliente.com" oninput="updateCommand()">
+              <input type="text" id="t07_domain" placeholder="cliente.com" oninput="updateCommand()">
             </div>
+          </div>
+        </div>
+
+        <details class="inv-accordion">
+          <summary>Opciones avanzadas (ventana horaria)</summary>
+          <div class="form-grid-2" style="margin-top: 0.75rem;">
             <div class="form-group">
               <label>Últimas N horas</label>
               <input type="number" id="t07_hours" value="24" min="1" max="168" oninput="updateCommand()">
             </div>
             <div class="form-group">
-              <label>Hora pivote (opcional)</label>
+              <label>Hora pivote</label>
               <input type="text" id="t07_time" placeholder="2026-11-02 15:30:00" oninput="updateCommand()">
             </div>
           </div>
-        </div>
+        </details>
       </div>
 
       <!-- 08 -->
       <div id="panel-t08" class="tool-panel" style="display: none;">
         <div class="panel-header">
-          <h2>08. Windows Server Investigator</h2>
-          <p>Audita logs IIS W3C en UTC, eventos 4624/4625, sesiones RDP y tareas programadas (en vivo o análisis offline).</p>
+          <h2>8. Windows Server Investigator</h2>
+          <p>Logs IIS W3C en UTC, eventos 4624/4625, sesiones RDP y tareas programadas (live u offline).</p>
         </div>
-        <div class="tool-section-card">
-          <div class="tool-section-title"><i class="fab fa-windows"></i> Modo y Filtros</div>
+
+        <div class="inv-section">
+          <div class="inv-section-title">Datos principales</div>
           <div class="form-grid-2">
             <div class="form-group">
-              <label>Modo de Ejecución</label>
+              <label>Modo de ejecución</label>
               <select id="t08_mode" onchange="updateCommand()">
                 <option value="auto" selected>Auto-detectar</option>
-                <option value="live">Live (en Windows Server)</option>
-                <option value="offline">Offline (carpeta de logs IIS)</option>
+                <option value="live">Live (Windows Server)</option>
+                <option value="offline">Offline (carpeta IIS)</option>
               </select>
             </div>
             <div class="form-group">
-              <label>Ruta de Logs IIS</label>
-              <input type="text" id="t08_iis_dir" placeholder="C:\inetpub\logs\LogFiles o /var/log/iis/" oninput="updateCommand()">
+              <label>Ruta de logs IIS</label>
+              <input type="text" id="t08_iis_dir" placeholder="C:\inetpub\logs\LogFiles" oninput="updateCommand()">
             </div>
             <div class="form-group">
-              <label>IP Atacante</label>
-              <input type="text" id="t08_ip" placeholder="ej. 198.51.100.5" oninput="updateCommand()">
+              <label>IP atacante</label>
+              <input type="text" id="t08_ip" placeholder="198.51.100.5" oninput="updateCommand()">
             </div>
             <div class="form-group">
-              <label>Días hacia atrás</label>
+              <label>Periodo (días)</label>
               <input type="number" id="t08_days" value="3" min="1" max="60" oninput="updateCommand()">
             </div>
+          </div>
+        </div>
+
+        <details class="inv-accordion">
+          <summary>Opciones avanzadas</summary>
+          <div class="form-grid-2" style="margin-top: 0.75rem;">
             <div class="form-group">
               <label class="check-label">
                 <input type="checkbox" id="t08_rdp_check" onchange="updateCommand()"> Verificar sesiones RDP (--rdp-check)
               </label>
             </div>
           </div>
-        </div>
+        </details>
       </div>
 
       <!-- 09 -->
       <div id="panel-t09" class="tool-panel" style="display: none;">
         <div class="panel-header">
-          <h2>09. Service Health &amp; Exposure Check</h2>
-          <p>Evalúa servicios, conexiones SMTP puerto 25, memoria, inodos, puertos expuestos y procesos sospechosos.</p>
+          <h2>9. Service Health &amp; Exposure Check</h2>
+          <p>Estado de servicios, conexiones SMTP :25, memoria, inodos, puertos y procesos sospechosos.</p>
         </div>
-        <div class="tool-section-card">
-          <div class="tool-section-title"><i class="fas fa-heartbeat"></i> Opciones de Chequeo</div>
+
+        <div class="inv-section">
+          <div class="inv-section-title">Datos principales</div>
           <div class="form-grid-2">
             <div class="form-group">
               <label>Entorno</label>
@@ -534,40 +497,48 @@ permalink: /tools/investigator/
       <div id="panel-t10" class="tool-panel" style="display: none;">
         <div class="panel-header">
           <h2>10. DNS &amp; Subdomain Changes Investigator</h2>
-          <p>Diferencia modificaciones confirmadas vs consultas/redirecciones/fallos en orden cronológico, con verificación de zona física y <code>.lastlogin</code>.</p>
+          <p>Diferencia cambios confirmados vs consultas/redirecciones/fallos en orden cronológico, zonas <code>/var/named</code> y <code>.lastlogin</code>.</p>
         </div>
-        <div class="tool-section-card">
-          <div class="tool-section-title"><i class="fas fa-sliders"></i> Datos Principales</div>
+
+        <div class="inv-section">
+          <div class="inv-section-title">Datos principales</div>
           <div class="form-grid-2">
             <div class="form-group">
-              <label>Dominio o Subdominio</label>
-              <input type="text" id="t10_domain" placeholder="ej. acap.com.mx" oninput="updateCommand()">
+              <label>Dominio o subdominio</label>
+              <input type="text" id="t10_domain" placeholder="acap.com.mx" oninput="updateCommand()">
             </div>
             <div class="form-group">
               <label>Usuario cPanel</label>
-              <input type="text" id="t10_user" placeholder="ej. wikumxco" oninput="updateCommand()">
+              <input type="text" id="t10_user" placeholder="wikumxco" oninput="updateCommand()">
             </div>
             <div class="form-group">
-              <label>Término o Registro</label>
-              <input type="text" id="t10_search" placeholder="ej. telsurpagos" oninput="updateCommand()">
+              <label>Término o registro</label>
+              <input type="text" id="t10_search" placeholder="telsurpagos" oninput="updateCommand()">
             </div>
             <div class="form-group">
-              <label>IP Sospechosa</label>
-              <input type="text" id="t10_ip" placeholder="ej. 189.152.10.22" oninput="updateCommand()">
+              <label>IP sospechosa</label>
+              <input type="text" id="t10_ip" placeholder="189.152.10.22" oninput="updateCommand()">
             </div>
           </div>
         </div>
-        <div class="tool-section-card">
-          <div class="tool-section-title"><i class="fas fa-filter"></i> Tiempo y Exclusiones</div>
+
+        <div class="inv-section">
+          <div class="inv-section-title">Filtros de investigación</div>
           <div class="form-grid-2">
             <div class="form-group">
-              <label>Fecha Específica</label>
-              <input type="text" id="t10_date" placeholder="ej. 2026-10-15" oninput="updateCommand()">
+              <label>Fecha específica</label>
+              <input type="text" id="t10_date" placeholder="2026-10-15" oninput="updateCommand()">
             </div>
             <div class="form-group">
-              <label>Días hacia atrás (0 = todo)</label>
+              <label>Periodo (días, 0 = todo)</label>
               <input type="number" id="t10_days" value="30" min="0" max="365" oninput="updateCommand()">
             </div>
+          </div>
+        </div>
+
+        <details class="inv-accordion">
+          <summary>Opciones avanzadas</summary>
+          <div class="form-grid-2" style="margin-top: 0.75rem;">
             <div class="form-group">
               <label>IPs a excluir (coma)</label>
               <input type="text" id="t10_exclude_ip" value="72.249.55." oninput="updateCommand()">
@@ -576,11 +547,6 @@ permalink: /tools/investigator/
               <label>Límite de eventos</label>
               <input type="number" id="t10_limit" value="200" min="10" max="1000" oninput="updateCommand()">
             </div>
-          </div>
-        </div>
-        <div class="tool-section-card">
-          <div class="tool-section-title"><i class="fas fa-cogs"></i> Opciones Avanzadas</div>
-          <div class="form-grid-2">
             <div class="form-group">
               <label class="check-label">
                 <input type="checkbox" id="t10_check_lastlogin" onchange="updateCommand()"> Consultar siempre .lastlogin
@@ -593,25 +559,23 @@ permalink: /tools/investigator/
             </div>
             <div class="form-group">
               <label class="check-label">
-                <input type="checkbox" id="t10_no_geo" onchange="updateCommand()"> Desactivar consultas GeoIP (--no-geo)
+                <input type="checkbox" id="t10_no_geo" onchange="updateCommand()"> Desactivar GeoIP (--no-geo)
               </label>
             </div>
           </div>
-        </div>
+        </details>
       </div>
 
       <!-- RUNNER -->
       <div id="panel-t_runner" class="tool-panel" style="display: none;">
         <div class="panel-header">
           <h2>Suite Hub (run_investigator.py)</h2>
-          <p>Lanzador interactivo todo-en-uno para descargar y ejecutar cualquiera de los 10 módulos bajo demanda.</p>
+          <p>Menú interactivo todo-en-uno para descargar y ejecutar cualquier módulo bajo demanda.</p>
         </div>
-        <div class="tool-section-card">
-          <div class="tool-section-title"><i class="fas fa-terminal"></i> Ejecución Rápida</div>
-          <p style="font-size: 0.88rem; color: var(--text-dim); margin: 0;">
-            Copia el comando superior y ejecútalo en el servidor. También puedes usar el wrapper universal Bash:
-          </p>
-          <pre style="margin: 0.75rem 0 0; padding: 0.8rem 1rem; font-size: 0.82rem;"><code>bash &lt;(wget -qO- https://raw.githubusercontent.com/caap1234/Chamba/main/investigators/run.sh)</code></pre>
+
+        <div class="inv-section">
+          <div class="inv-section-title">Lanzador universal Bash</div>
+          <pre style="margin: 0; padding: 0.75rem 0.95rem; font-size: 0.82rem;"><code>bash &lt;(wget -qO- https://raw.githubusercontent.com/caap1234/Chamba/main/investigators/run.sh)</code></pre>
         </div>
       </div>
     </div>
@@ -619,32 +583,285 @@ permalink: /tools/investigator/
 </div>
 
 <style>
+  .inv-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 0.9rem;
+  }
+  .inv-back-link {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    border: 1px solid var(--border-subtle);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-dim);
+    font-size: 0.82rem;
+  }
+  .inv-back-link:hover {
+    border-color: var(--autumn-orange);
+    color: var(--autumn-orange);
+  }
+  .inv-brand-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: var(--autumn-orange);
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+  }
+  .inv-page-title {
+    font-family: var(--font-heading);
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin: 0;
+    color: var(--text-main);
+  }
+  .inv-sub-pill {
+    font-size: 0.76rem;
+    color: var(--text-dim);
+    padding-left: 0.5rem;
+    border-left: 1px solid var(--border-subtle);
+  }
+  .inv-version-badge {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--autumn-orange);
+    background: rgba(224, 109, 39, 0.12);
+    border: 1px solid var(--border-subtle);
+    padding: 0.25rem 0.65rem;
+    border-radius: 9999px;
+  }
+  .inv-sticky-bar {
+    position: sticky;
+    top: 66px;
+    z-index: 90;
+    background: var(--bg-card);
+    border: 1px solid var(--border-glow);
+    border-radius: 12px;
+    padding: 0.85rem 1.1rem;
+    margin-bottom: 1rem;
+    box-shadow: var(--card-shadow);
+  }
+  .inv-cmd-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.55rem;
+  }
+  .inv-cmd-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--autumn-orange);
+  }
+  .inv-seg-group {
+    display: inline-flex;
+    background: var(--bg-code);
+    padding: 0.16rem;
+    border-radius: 7px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .inv-cmd-box {
+    background: var(--bg-code);
+    border: 1px solid rgba(224, 109, 39, 0.3);
+    border-radius: 8px;
+    padding: 0.65rem 0.9rem;
+    font-family: var(--font-mono);
+    font-size: 0.84rem;
+    color: #34D399;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .inv-workspace {
+    display: grid;
+    grid-template-columns: 230px minmax(0, 1fr);
+    gap: 1rem;
+    align-items: start;
+  }
+  .inv-sidebar {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 0.65rem;
+    position: sticky;
+    top: 185px;
+    max-height: none;
+    overflow: visible;
+  }
+  .inv-sidebar-title {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--text-subtle);
+    padding: 0.25rem 0.55rem 0.45rem;
+  }
+  .inv-sidebar .tools-nav-item {
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    padding: 0.48rem 0.65rem;
+    color: var(--text-dim);
+    font-size: 0.84rem;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin-bottom: 0.18rem;
+    transition: all 0.15s ease;
+  }
+  .inv-sidebar .tools-nav-item i {
+    width: 15px;
+    text-align: center;
+    font-size: 0.8rem;
+    opacity: 0.85;
+  }
+  .inv-sidebar .tools-nav-item:hover {
+    background: rgba(224, 109, 39, 0.1);
+    color: var(--text-main);
+  }
+  .inv-sidebar .tools-nav-item.active {
+    background: var(--autumn-orange);
+    color: #FFFFFF;
+    font-weight: 600;
+  }
+  .inv-main-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 1.25rem 1.4rem;
+  }
   .panel-header {
-    margin-bottom: 1.15rem;
-    padding-bottom: 0.75rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.7rem;
     border-bottom: 1px solid var(--border-subtle);
   }
   .panel-header h2 {
-    font-size: 1.2rem;
+    font-size: 1.15rem;
     font-weight: 700;
     color: var(--text-main);
-    margin-bottom: 0.25rem;
+    margin: 0 0 0.2rem;
   }
   .panel-header p {
-    font-size: 0.88rem;
+    font-size: 0.85rem;
     color: var(--text-dim);
     margin: 0;
   }
-  .tool-toggle {
-    padding: 0.24rem 0.65rem;
-    font-size: 0.76rem;
+  .inv-section {
+    padding: 0.25rem 0 0.9rem;
+    border-bottom: 1px solid var(--border-subtle);
+    margin-bottom: 0.85rem;
+  }
+  .inv-section-title {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--autumn-orange);
+    margin-bottom: 0.65rem;
+  }
+  .inv-accordion {
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 0.6rem 0;
+  }
+  .inv-accordion:last-child {
+    border-bottom: none;
+  }
+  .inv-accordion summary {
+    cursor: pointer;
+    font-size: 0.86rem;
     font-weight: 600;
-    border-radius: 6px;
+    color: var(--text-main);
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+  .inv-accordion summary::before {
+    content: "›";
+    font-size: 1.05rem;
+    color: var(--text-dim);
+    transition: transform 0.15s ease;
+  }
+  .inv-accordion[open] summary::before {
+    transform: rotate(90deg);
+    color: var(--autumn-orange);
+  }
+  .inv-accordion p {
+    margin: 0.55rem 0 0;
+    font-size: 0.84rem;
+    color: var(--text-dim);
+  }
+  .inv-accordion pre {
+    margin: 0.6rem 0 0;
+    padding: 0.7rem 0.9rem;
+    background: var(--bg-code);
+    border-radius: 8px;
+    overflow-x: auto;
+    font-size: 0.8rem;
+  }
+  .form-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem 1rem;
+  }
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  .form-group label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-dim);
+  }
+  .form-group label.check-label {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--text-main);
+    cursor: pointer;
+    font-size: 0.82rem;
+    padding-top: 0.45rem;
+  }
+  .form-group input[type="text"],
+  .form-group input[type="number"],
+  .form-group select {
+    height: 38px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    font-size: 0.84rem;
+    padding: 0 0.75rem;
+    outline: none;
+    width: 100%;
+  }
+  .form-group input:focus,
+  .form-group select:focus {
+    border-color: var(--autumn-orange);
+    box-shadow: 0 0 0 2px var(--autumn-orange-glow);
+  }
+  .tool-toggle {
+    padding: 0.22rem 0.6rem;
+    font-size: 0.74rem;
+    font-weight: 600;
+    border-radius: 5px;
     border: none;
     cursor: pointer;
     background: transparent;
     color: #9CA3AF;
-    transition: all 0.2s;
   }
   .tool-toggle.active {
     background: var(--autumn-orange);
@@ -655,67 +872,56 @@ permalink: /tools/investigator/
     border: 1px solid var(--autumn-orange);
     color: #FFFFFF;
     font-weight: 700;
-    padding: 0.45rem 1rem;
-    border-radius: 8px;
-    font-size: 0.84rem;
+    padding: 0.4rem 0.85rem;
+    border-radius: 7px;
+    font-size: 0.8rem;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
-    gap: 0.45rem;
-    box-shadow: 0 4px 12px var(--autumn-orange-glow);
+    gap: 0.4rem;
   }
   .btn-secondary-sm {
     background: transparent;
     border: 1px solid var(--border-subtle);
     color: var(--text-dim);
-    padding: 0.42rem 0.8rem;
-    border-radius: 8px;
-    font-size: 0.82rem;
+    padding: 0.38rem 0.75rem;
+    border-radius: 7px;
+    font-size: 0.78rem;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
   }
-  .btn-secondary-sm:hover {
-    border-color: var(--autumn-orange);
-    color: var(--text-main);
+  @media (max-width: 900px) {
+    .inv-workspace {
+      grid-template-columns: 1fr;
+    }
+    .inv-sidebar {
+      position: static;
+      display: flex;
+      overflow-x: auto;
+      gap: 0.35rem;
+      padding: 0.45rem;
+    }
+    .inv-sidebar-title {
+      display: none;
+    }
+    .inv-sidebar .tools-nav-item {
+      width: auto;
+      white-space: nowrap;
+      margin-bottom: 0;
+    }
+    .inv-sticky-bar {
+      top: 58px;
+    }
   }
-  .form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
-  }
-  .form-group label {
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: var(--text-dim);
-    display: flex;
-    align-items: center;
-    gap: 0.35rem;
-  }
-  .form-group label.check-label {
-    flex-direction: row;
-    color: var(--text-main);
-    cursor: pointer;
-    padding: 0.35rem 0;
-  }
-  .form-group input[type="text"],
-  .form-group input[type="number"],
-  .form-group select {
-    background: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
-    border-radius: 8px;
-    color: var(--text-main);
-    font-family: var(--font-sans);
-    font-size: 0.86rem;
-    padding: 0.58rem 0.8rem;
-    outline: none;
-    transition: border-color 0.2s, box-shadow 0.2s;
-  }
-  .form-group input:focus,
-  .form-group select:focus {
-    border-color: var(--autumn-orange);
-    box-shadow: 0 0 0 2px var(--autumn-orange-glow);
+  @media (max-width: 640px) {
+    .form-grid-2 {
+      grid-template-columns: 1fr;
+    }
+    .inv-sub-pill {
+      display: none;
+    }
   }
 </style>
 

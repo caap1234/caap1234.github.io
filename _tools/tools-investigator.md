@@ -9,36 +9,16 @@ generator_url: "/tools/investigator/"
 custom_button_text: "Abrir Generador de Comandos One-Liner"
 ---
 
-<div class="page-container" style="padding-top: 0;">
-  <article class="article-header" style="border-bottom: 2px solid var(--autumn-orange);">
-    <h1 class="article-title">🛡️ Tools Investigator Suite</h1>
-    <p class="hero-subtitle" style="color: var(--autumn-amber); font-size: 1.15rem;">
-      Generador de Comandos One-Liner y Suite Forense para Servidores Web Hosting y Windows
-    </p>
-
-    <!-- Badges de Tecnologías -->
-    <div class="card-tag-row" style="margin-top: 1.25rem;">
-      <span class="badge badge-secops"><i class="fab fa-python"></i> Python 2.7 / 3.6+</span>
-      <span class="badge badge-tech"><i class="fas fa-server"></i> cPanel / WHM</span>
-      <span class="badge badge-secops"><i class="fas fa-network-wired"></i> DirectAdmin</span>
-      <span class="badge badge-tech"><i class="fab fa-windows"></i> Windows Server</span>
-      <span class="badge badge-secops"><i class="fas fa-file-invoice"></i> Formato IRIS</span>
-      <span class="badge badge-tech"><i class="fas fa-bolt"></i> Zero Dependencies</span>
-    </div>
-
-    <!-- Botón directo al generador -->
-    <div style="margin-top: 1.5rem; display: flex; gap: 1rem; flex-wrap: wrap;">
-      <a href="{{ '/tools/investigator/' | relative_url }}" class="btn-primary" style="font-size: 0.95rem; background: var(--autumn-orange); border-color: var(--autumn-orange);">
-        <i class="fas fa-terminal"></i> Abrir Generador Interactivo One-Liner &rarr;
-      </a>
-      <a href="https://github.com/caap1234/Chamba/tree/main/investigators" target="_blank" class="btn-primary" style="font-size: 0.95rem; background: transparent; border: 1px solid var(--border-glow); color: var(--text-main);">
-        <i class="fab fa-github"></i> Repositorio en GitHub
-      </a>
-    </div>
-  </article>
-
-  <div class="content-body">
-    <h2><i class="fas fa-layer-group"></i> Módulos Forenses Incluidos</h2>
+<div class="content-body">
+  <div class="card-tag-row" style="margin-bottom: 1.25rem;">
+    <span class="badge badge-secops"><i class="fab fa-python"></i> Python 2.7 / 3.6+</span>
+    <span class="badge badge-tech"><i class="fas fa-server"></i> cPanel / WHM</span>
+    <span class="badge badge-secops"><i class="fas fa-network-wired"></i> DirectAdmin</span>
+    <span class="badge badge-tech"><i class="fab fa-windows"></i> Windows Server</span>
+    <span class="badge badge-secops"><i class="fas fa-file-invoice"></i> Formato IRIS</span>
+    <span class="badge badge-tech"><i class="fas fa-bolt"></i> Zero Dependencies</span>
+  </div>
+  <h2><i class="fas fa-layer-group"></i> Módulos Forenses Incluidos</h2>
     <p>
       La suite <strong>Tools Investigator</strong> fue concebida para que analistas de SecOps y soporte avanzado puedan auditar servidores en tiempo real sin requerir instalaciones pesadas ni clonar repositorios completos en los servidores de los clientes.
     </p>
@@ -120,6 +100,5 @@ custom_button_text: "Abrir Generador de Comandos One-Liner"
     <div class="cmd-box" style="margin: 1rem 0;">
       <span class="cmd-text">python3 &lt;(wget -qO- https://raw.githubusercontent.com/caap1234/Chamba/main/investigators/run_investigator.py)</span>
     </div>
-  </div>
 </div>
 
