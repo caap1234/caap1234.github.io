@@ -18,7 +18,7 @@ custom_button_text: "Abrir Generador de Comandos One-Liner"
 
     <!-- Badges de Tecnologías -->
     <div class="card-tag-row" style="margin-top: 1.25rem;">
-      <span class="badge badge-secops"><i class="fab fa-python"></i> Python 3 Nativo</span>
+      <span class="badge badge-secops"><i class="fab fa-python"></i> Python 2.7 / 3.6+</span>
       <span class="badge badge-tech"><i class="fas fa-server"></i> cPanel / WHM</span>
       <span class="badge badge-secops"><i class="fas fa-network-wired"></i> DirectAdmin</span>
       <span class="badge badge-tech"><i class="fab fa-windows"></i> Windows Server</span>
@@ -68,7 +68,7 @@ custom_button_text: "Abrir Generador de Comandos One-Liner"
       <div class="card" style="padding: 1.25rem;">
         <h3 style="font-size: 1.05rem; margin-top: 0; color: var(--autumn-orange);"><i class="fas fa-user-shield"></i> 04. Account Access Investigator</h3>
         <p style="font-size: 0.85rem; color: var(--text-dim); margin-bottom: 0;">
-          Logins exitosos y fallidos en cPanel, WHM, DirectAdmin y SSH con correlación de acciones del panel.
+          Correlación de <code>login_log</code>, <code>session_log</code>, <code>access_log</code> y SSH: sesiones SSO, <code>possessed</code>, <code>path=form</code>, API, root/reseller y XFF.
         </p>
       </div>
 
@@ -110,7 +110,7 @@ custom_button_text: "Abrir Generador de Comandos One-Liner"
       <div class="card" style="padding: 1.25rem;">
         <h3 style="font-size: 1.05rem; margin-top: 0; color: var(--autumn-orange);"><i class="fas fa-history"></i> 10. DNS & Subdomain Changes</h3>
         <p style="font-size: 0.85rem; color: var(--text-dim); margin-bottom: 0;">
-          Auditoría de cambios en zonas DNS, subdominios, alias, IPs reales en <code>X-Forwarded-For</code> y rescate forense en <code>.lastlogin</code>.
+          Auditoría cronológica de cambios DNS confirmados vs consultas/redirecciones, subdominios, <code>X-Forwarded-For</code> y <code>.lastlogin</code>.
         </p>
       </div>
     </div>

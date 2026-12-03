@@ -1,6 +1,9 @@
-#!/usr/bin/env python3
+#!/bin/sh
 # -*- coding: utf-8 -*-
-"""
+''''exec "$(command -v python3 || { test -x /usr/local/cpanel/3rdparty/bin/python3 && echo /usr/local/cpanel/3rdparty/bin/python3; } || command -v python || echo python)" "$0" "$@" # '''
+from __future__ import print_function, absolute_import, division
+
+HELP_TEXT = """
 Suite de Investigadores Forenses y de Abuso — Hub Central
 Lanzador interactivo para la suite completa de herramientas de investigación:
 
@@ -17,14 +20,24 @@ Lanzador interactivo para la suite completa de herramientas de investigación:
 
 Uso directo en cualquier servidor (sin necesidad de clonar el repo):
   python3 <(wget -qO- https://raw.githubusercontent.com/caap1234/Chamba/main/investigators/run_investigator.py)
-  python3 <(curl -sL https://raw.githubusercontent.com/caap1234/Chamba/main/investigators/run_investigator.py)
+  python3 <(curl -fsSL https://raw.githubusercontent.com/caap1234/Chamba/main/investigators/run_investigator.py)
 """
 
 import os
+import shlex
 import subprocess
 import sys
 import tempfile
-import urllib.request
+
+try:
+    import urllib.request as urllib_request
+except ImportError:
+    import urllib2 as urllib_request
+
+try:
+    input = raw_input
+except NameError:
+    pass
 
 RAW_GITHUB_BASE = "https://raw.githubusercontent.com/caap1234/Chamba/main/investigators/"
 
@@ -51,38 +64,44 @@ def clear_screen():
 def ensure_script_available(script_name):
     """
     Verifica si el script está en disco local. Si no existe (ej. ejecución
-    vía pipe wget o curl), lo descarga automáticamente de GitHub a /tmp.
+    vía pipe wget o curl), lo descarga de GitHub a un archivo temporal seguro.
     """
     local_path = os.path.join(SCRIPT_DIR, script_name)
     if os.path.isfile(local_path):
         return local_path
 
-    tmp_path = os.path.join(tempfile.gettempdir(), script_name)
-    if os.path.isfile(tmp_path):
-        return tmp_path
+    fd, tmp_path = tempfile.mkstemp(prefix='inv_', suffix='_' + script_name)
+    os.close(fd)
 
-    # Descargar desde GitHub raw
     url = RAW_GITHUB_BASE + script_name
     print("[*] Descargando módulo '%s' desde GitHub..." % script_name)
     try:
-        req = urllib.request.Request(url, headers={'User-Agent': 'Neubox-Investigator-Runner/1.0'})
-        with urllib.request.urlopen(req, timeout=12) as resp:
+        req = urllib_request.Request(url, headers={'User-Agent': 'Neubox-Investigator-Runner/1.0'})
+        resp = urllib_request.urlopen(req, timeout=15)
+        try:
             content = resp.read()
+        finally:
+            resp.close()
+        if not content:
+            raise ValueError("Respuesta vacía")
         with open(tmp_path, 'wb') as fh:
             fh.write(content)
-        os.chmod(tmp_path, 0o755)
+        os.chmod(tmp_path, 0o700)
         print("[+] Descarga completada en: %s" % tmp_path)
         return tmp_path
     except Exception as e:
         print("[!] Error descargando módulo desde %s: %s" % (url, e))
-        # Intento fallback con wget o curl
+        for cmd in (['wget', '-qO', tmp_path, url], ['curl', '-fsSL', '-o', tmp_path, url]):
+            try:
+                rc = subprocess.call(cmd)
+                if rc == 0 and os.path.isfile(tmp_path) and os.path.getsize(tmp_path) > 0:
+                    os.chmod(tmp_path, 0o700)
+                    return tmp_path
+            except Exception:
+                pass
         try:
-            cmd = ['wget', '-qO', tmp_path, url]
-            subprocess.run(cmd, timeout=10)
-            if os.path.isfile(tmp_path) and os.path.getsize(tmp_path) > 0:
-                os.chmod(tmp_path, 0o755)
-                return tmp_path
-        except Exception:
+            os.remove(tmp_path)
+        except OSError:
             pass
         return None
 
@@ -100,12 +119,16 @@ def print_banner():
 
 def main():
     if '--help' in sys.argv or '-h' in sys.argv:
-        print(__doc__)
+        print(HELP_TEXT.strip())
         sys.exit(0)
 
     while True:
         print_banner()
-        choice = input("\nIngresa el número de módulo [01-10, 00 para salir]: ").strip()
+        try:
+            choice = input("\nIngresa el número de módulo [01-10, 00 para salir]: ").strip()
+        except EOFError:
+            print("\nSaliendo del toolkit.")
+            break
         if choice in ('00', '0', 'exit', 'quit', 'q'):
             print("\nSaliendo del toolkit. ¡Buen turno!")
             break
@@ -148,22 +171,31 @@ def main():
         elif mode_sel == '3':
             user_params = input("Ingresa los argumentos (ej. --server cpanel --email user@dom.com): ").strip()
             if user_params:
-                cmd.extend(user_params.split())
+                try:
+                    cmd.extend(shlex.split(user_params))
+                except ValueError as e:
+                    print("[!] Error al parsear argumentos: %s" % e)
+                    continue
         elif mode_sel == '4':
             pass
         else:
             cmd.append('--interactive')
 
-        print("\n[+] Comando a ejecutar: %s\n" % " ".join(cmd))
+        print("\n[+] Ejecutando módulo %s..." % script_name)
         try:
-            subprocess.run(cmd)
+            rc = subprocess.call(cmd)
+            if rc != 0:
+                print("\n[!] El módulo finalizó con código de salida: %d" % rc)
         except KeyboardInterrupt:
             print("\n[!] Ejecución interrumpida por el usuario.")
         except Exception as e:
             print("\n[!] Error ejecutando módulo: %s" % e)
 
         print("\n" + "-" * 80)
-        input("Presiona Enter para volver al menú principal...")
+        try:
+            input("Presiona Enter para volver al menú principal...")
+        except EOFError:
+            break
 
 
 if __name__ == '__main__':

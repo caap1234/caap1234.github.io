@@ -5,24 +5,42 @@ permalink: /tools/
 ---
 
 <div class="main-content">
-  <div class="article-header">
-    <h1 class="article-title"><i class="fas fa-terminal"></i> Mis Herramientas & Proyectos Open Source</h1>
-    <p class="hero-description">
-      Herramientas desarrolladas para SecOps, auditorías forenses, monitoreo SIEM, investigación de abuso y administración de servidores.
+  <div class="article-header" style="margin-bottom: 1.5rem;">
+    <h1 class="article-title"><i class="fas fa-terminal"></i> Herramientas &amp; Proyectos Open Source</h1>
+    <p class="hero-description" style="margin-bottom: 0;">
+      Suite unificada para SecOps, auditorías forenses, monitoreo SIEM, investigación de abuso y administración de servidores.
     </p>
   </div>
 
-  <div class="grid-2">
+  <div class="tools-filter-bar">
+    <div class="tools-filter-pills" id="tools-filter-pills">
+      <button class="filter-pill active" data-filter="all" onclick="filterTools('all', this)">Todas ({{ site.tools | size }})</button>
+      <button class="filter-pill" data-filter="secops" onclick="filterTools('secops', this)">SecOps / IR</button>
+      <button class="filter-pill" data-filter="mail" onclick="filterTools('mail', this)">Correo / Exim</button>
+      <button class="filter-pill" data-filter="sysadmin" onclick="filterTools('sysadmin', this)">PHP / Servidores</button>
+    </div>
+    <input type="search" id="tools-search" class="tools-search-input" placeholder="Buscar herramienta, lenguaje o comando..." oninput="applyToolFilters()">
+  </div>
+
+  <div class="grid-2" id="tools-grid">
     {% for tool in site.tools %}
-    <div class="card">
+    {% assign cat_low = tool.category | downcase %}
+    {% assign title_low = tool.title | downcase %}
+    {% assign group = 'sysadmin' %}
+    {% if cat_low contains 'secops' or cat_low contains 'incident' or cat_low contains 'siem' or title_low contains 'investigator' %}
+      {% assign group = 'secops' %}
+    {% elsif cat_low contains 'mail' or cat_low contains 'exim' or title_low contains 'exim' %}
+      {% assign group = 'mail' %}
+    {% endif %}
+    <div class="card tool-catalog-card" data-group="{{ group }}" data-search="{{ tool.title | downcase }} {{ tool.category | downcase }} {{ tool.language | downcase }} {{ tool.description | downcase }}">
       <div class="card-tag-row">
         <span class="badge badge-secops">{{ tool.category }}</span>
         <span class="badge badge-tech">{{ tool.language }}</span>
       </div>
       <h2 class="card-title"><a href="{{ tool.url | relative_url }}">{{ tool.title }}</a></h2>
       <p class="card-desc">{{ tool.description }}</p>
-      
-      <div style="margin-bottom: 1rem; font-size: 0.85rem; color: var(--text-dim);">
+
+      <div style="margin-bottom: 1rem; font-size: 0.84rem; color: var(--text-dim);">
         <strong><i class="fas fa-gear"></i> Uso:</strong> {{ tool.usage_summary }}
       </div>
 
@@ -40,7 +58,7 @@ permalink: /tools/
       {% else %}
       <div style="margin-top: auto;">
         <a href="{{ tool.url | relative_url }}" class="btn-primary" style="width: 100%; justify-content: center; font-size: 0.88rem;">
-          <i class="fas fa-eye"></i> Ver Proyecto & Detalles v2.0 &rarr;
+          <i class="fas fa-eye"></i> Ver Proyecto &amp; Detalles &rarr;
         </a>
       </div>
       {% endif %}
@@ -48,3 +66,23 @@ permalink: /tools/
     {% endfor %}
   </div>
 </div>
+
+<script>
+  let activeToolGroup = 'all';
+  function filterTools(group, btn) {
+    activeToolGroup = group;
+    document.querySelectorAll('.filter-pill').forEach(function(p) { p.classList.remove('active'); });
+    if (btn) btn.classList.add('active');
+    applyToolFilters();
+  }
+  function applyToolFilters() {
+    var q = (document.getElementById('tools-search').value || '').trim().toLowerCase();
+    document.querySelectorAll('.tool-catalog-card').forEach(function(card) {
+      var g = card.getAttribute('data-group');
+      var hay = card.getAttribute('data-search') || '';
+      var okGroup = (activeToolGroup === 'all') || (g === activeToolGroup);
+      var okText = !q || hay.indexOf(q) !== -1;
+      card.style.display = (okGroup && okText) ? '' : 'none';
+    });
+  }
+</script>

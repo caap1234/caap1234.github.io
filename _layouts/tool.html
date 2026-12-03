@@ -2,40 +2,67 @@
 layout: default
 ---
 
-<div class="page-container">
-  <article class="article-header">
-    <div style="margin-bottom: 0.75rem;">
-      <a href="{{ '/tools/' | relative_url }}" style="font-size: 0.9rem; color: var(--text-dim);">&larr; Volver a Herramientas</a>
-    </div>
-    <div class="card-tag-row">
-      <span class="badge badge-secops">{{ page.category }}</span>
-      <span class="badge badge-tech">{{ page.language }}</span>
-    </div>
-    <h1 class="article-title">{{ page.title }}</h1>
-    <p class="hero-description" style="margin-bottom: 1.5rem;">{{ page.description }}</p>
-    
-    {% if page.one_liner %}
-    <!-- Large One-Liner Box -->
-    <div style="margin-top: 1.5rem;">
-      <label style="display:block; font-family: var(--font-mono); font-size: 0.85rem; color: var(--autumn-orange); margin-bottom: 0.5rem; font-weight:600;">
-        <i class="fas fa-terminal"></i> Ejecución directa en terminal:
-      </label>
-      <div class="cmd-box" style="padding: 1rem; font-size: 0.95rem;">
-        <span class="cmd-text" id="tool-cmd">{{ page.one_liner }}</span>
-        <button class="copy-btn" data-target="tool-cmd"><i class="far fa-copy"></i> Copiar Comando</button>
+<div class="main-content">
+  <div style="margin-bottom: 1rem; font-size: 0.85rem; color: var(--text-dim);">
+    <a href="{{ '/tools/' | relative_url }}" style="color: var(--autumn-orange); font-weight: 600;">
+      <i class="fas fa-arrow-left"></i> Volver a Herramientas
+    </a>
+    <span style="margin: 0 0.45rem; opacity: 0.5;">/</span>
+    <span style="color: var(--text-main);">{{ page.title }}</span>
+  </div>
+
+  <div class="tool-detail-layout">
+    <div class="tool-detail-main">
+      <article class="article-header" style="margin-bottom: 1.5rem;">
+        <div class="card-tag-row">
+          <span class="badge badge-secops">{{ page.category }}</span>
+          <span class="badge badge-tech">{{ page.language }}</span>
+        </div>
+        <h1 class="article-title">{{ page.title }}</h1>
+        <p class="hero-description" style="margin-bottom: 0;">{{ page.description }}</p>
+      </article>
+
+      <div class="content-body">
+        {{ content }}
       </div>
     </div>
-    {% else %}
-    <!-- Single Project Button -->
-    <div style="margin-top: 1.5rem;">
-      <a href="{{ page.github_url | default: 'https://github.com/caap1234/Chamba' }}" target="_blank" class="btn-primary">
-        <i class="fab fa-github"></i> Ver Código Fuente en GitHub
-      </a>
-    </div>
-    {% endif %}
-  </article>
 
-  <div class="content-body">
-    {{ content }}
+    <aside class="tool-detail-aside">
+      <div class="tool-aside-title">
+        <i class="fas fa-terminal"></i> Acción Principal
+      </div>
+
+      {% if page.one_liner %}
+      <p style="font-size: 0.82rem; color: var(--text-dim); margin-bottom: 0.65rem;">
+        Ejecución directa en terminal (sin clonar repositorio):
+      </p>
+      <div class="cmd-box" style="padding: 0.85rem; font-size: 0.82rem; margin-bottom: 0.75rem; flex-direction: column; align-items: stretch; gap: 0.6rem;">
+        <span class="cmd-text" id="tool-cmd" style="white-space: pre-wrap; word-break: break-all;">{{ page.one_liner }}</span>
+        <button class="copy-btn" data-target="tool-cmd" style="width: 100%; justify-content: center;">
+          <i class="far fa-copy"></i> Copiar Comando
+        </button>
+      </div>
+      {% elsif page.generator_url %}
+      <p style="font-size: 0.84rem; color: var(--text-dim); margin-bottom: 0.85rem;">
+        Configura parámetros y copia el comando One-Liner listo para ejecutar.
+      </p>
+      <a href="{{ page.generator_url | relative_url }}" class="btn-primary" style="width: 100%; justify-content: center; background: var(--autumn-orange); border-color: var(--autumn-orange); color: #FFFFFF; margin-bottom: 0.75rem;">
+        <i class="fas fa-terminal"></i> {{ page.custom_button_text | default: "Abrir Generador One-Liner" }} &rarr;
+      </a>
+      {% else %}
+      <a href="{{ page.github_url | default: 'https://github.com/caap1234/Chamba' }}" target="_blank" class="btn-primary" style="width: 100%; justify-content: center; margin-bottom: 0.75rem;">
+        <i class="fab fa-github"></i> Ver Código en GitHub
+      </a>
+      {% endif %}
+
+      {% if page.usage_summary %}
+      <div style="border-top: 1px solid var(--border-subtle); padding-top: 0.85rem; margin-top: 0.85rem; font-size: 0.82rem; color: var(--text-dim);">
+        <strong style="color: var(--text-main); display: block; margin-bottom: 0.25rem;">
+          <i class="fas fa-circle-info" style="color: var(--autumn-amber);"></i> Resumen operativo
+        </strong>
+        {{ page.usage_summary }}
+      </div>
+      {% endif %}
+    </aside>
   </div>
 </div>
