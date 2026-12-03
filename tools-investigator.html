@@ -650,6 +650,8 @@ permalink: /tools/investigator/
     padding: 0.85rem 1.1rem;
     margin-bottom: 1rem;
     box-shadow: var(--card-shadow);
+    max-width: 100%;
+    box-sizing: border-box;
   }
   .inv-cmd-header {
     display: flex;
@@ -742,6 +744,9 @@ permalink: /tools/investigator/
     border: 1px solid var(--border-subtle);
     border-radius: 12px;
     padding: 1.25rem 1.4rem;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
   }
   .panel-header {
     margin-bottom: 1rem;
@@ -894,7 +899,7 @@ permalink: /tools/investigator/
   }
   @media (max-width: 900px) {
     .inv-workspace {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
     .inv-sidebar {
       position: static;
@@ -902,6 +907,7 @@ permalink: /tools/investigator/
       overflow-x: auto;
       gap: 0.35rem;
       padding: 0.45rem;
+      max-width: 100%;
     }
     .inv-sidebar-title {
       display: none;
@@ -910,9 +916,14 @@ permalink: /tools/investigator/
       width: auto;
       white-space: nowrap;
       margin-bottom: 0;
+      flex-shrink: 0;
     }
     .inv-sticky-bar {
       top: 58px;
+      padding: 0.75rem 0.85rem;
+    }
+    .inv-main-card {
+      padding: 1rem;
     }
   }
   @media (max-width: 640px) {
